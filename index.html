@@ -1,0 +1,418 @@
+	<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheriff Balogun | Power BI &amp; DAX for E-Commerce Agencies</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #253349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #0d9488;
+      --accent-light: #2dd4bf;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent-light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-light);
+      background: rgba(13, 148, 136, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      max-width: 760px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0f766e;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .card-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-pill {
+      font-size: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Stack */
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stack-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Contact / Footer */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 0 36px;
+      }
+      .nav-links {
+        gap: 14px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Sheriff <span>Balogun</span></div>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">E-Commerce Analytics &amp; BI Consulting</div>
+      <h1>Power BI &amp; DAX Dashboards for E-Commerce Agencies</h1>
+      <p>
+        I help paid-media agencies and DTC brands reconcile Meta Ads, Google Ads,
+        and net Shopify revenue into a single daily executive view—eliminating manual
+        CSV exports and catching client churn early.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1PGqsaFDPEsm9rWqXth7HZVf4-CmGzoHp/view?usp=drivesdk" target="_blank" rel="noopener">
+          Watch 75s Demo Video
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/LoneMaster01/ecommerce-agency-command-center" target="_blank" rel="noopener">
+          View GitHub Repo
+        </a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Work</h2>
+      <p class="section-sub">Executive-ready dashboards built with star-schema data modeling and clean DAX.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-badge">Flagship Case Study &bull; Power BI</div>
+            <h3>E-Commerce Agency KPI &amp; Client Retention Command Center</h3>
+            <p>
+              Two-page executive report reconciling multi-channel ad spend against actual
+              net Shopify revenue, gross profit after ad spend, and automated Week-over-Week
+              churn risk flags across client accounts.
+            </p>
+            <div class="stats">
+              <span class="stat-pill">$802K+ Ad Spend</span>
+              <span class="stat-pill">$3.74M Net Revenue</span>
+              <span class="stat-pill">4.67x MER</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://drive.google.com/file/d/1PGqsaFDPEsm9rWqXth7HZVf4-CmGzoHp/view?usp=drivesdk" target="_blank" rel="noopener">75s Walkthrough &rarr;</a>
+            <a href="https://github.com/LoneMaster01/ecommerce-agency-command-center" target="_blank" rel="noopener">GitHub &amp; Docs &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-badge">SQL &amp; Power BI &bull; Data Modeling</div>
+            <h3>Maji Ndogo Water Access Analytics</h3>
+            <p>
+              Multi-page infrastructure, queue-burden, and contamination analysis covering
+              ~28M citizens—built with relational SQL querying, Power Query transformations,
+              and star-schema Power BI reporting.
+            </p>
+            <div class="stats">
+              <span class="stat-pill">SQL Analysis</span>
+              <span class="stat-pill">Star Schema</span>
+              <span class="stat-pill">Executive Visuals</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/LoneMaster01/maji-ndogo-water-analysis" target="_blank" rel="noopener">View Repository &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2 class="section-title">Core Technical Stack</h2>
+      <p class="section-sub">Focused on reliable reporting pipelines that don&rsquo;t break when your ad spend scales.</p>
+      <div class="stack-list">
+        <span class="stack-item">Microsoft Power BI</span>
+        <span class="stack-item">DAX (Data Analysis Expressions)</span>
+        <span class="stack-item">Power Query</span>
+        <span class="stack-item">SQL</span>
+        <span class="stack-item">Star-Schema Data Modeling</span>
+        <span class="stack-item">Google Sheets</span>
+        <span class="stack-item">Meta / Google Ads &amp; Shopify KPIs</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2>Need cleaner e-commerce reporting?</h2>
+          <p>
+            Reach out for a quick walkthrough of how a custom KPI or P&amp;L command center
+            can plug into your Shopify and ad accounts.
+          </p>
+        </div>
+        <div class="cta-group">
+          <!dimejisheriff@gmail.com>
+          <a class="btn btn-primary" href="mailto:dimejisheriff@gmail.com">Email Me</a>
+          <a class="btn btn-secondary" href="https://github.com/LoneMaster01" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Sheriff Balogun &bull; Built on GitHub Pages
+    </div>
+  </footer>
+</body>
+</html>
