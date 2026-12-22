@@ -1,4 +1,4 @@
-	<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
     :root {
       --bg: #0f172a;
       --surface: #1e293b;
-      --surface-hover: #253349;
+      --surface-alt: #162032;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -22,11 +22,15 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -35,22 +39,33 @@
       text-decoration: none;
     }
 
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header / Nav */
+    /* Navigation */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 20px 0;
     }
 
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      height: 64px;
       gap: 16px;
     }
 
@@ -58,6 +73,7 @@
       font-weight: 700;
       font-size: 1.05rem;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .brand span {
@@ -66,8 +82,8 @@
 
     .nav-links {
       display: flex;
-      gap: 20px;
-      font-size: 0.92rem;
+      gap: 22px;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
@@ -77,12 +93,13 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 56px;
+      padding: 76px 0 60px;
+      border-bottom: 1px solid var(--border);
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -95,24 +112,25 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.15;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.12;
       letter-spacing: -0.03em;
       margin-bottom: 18px;
-      max-width: 760px;
+      max-width: 780px;
     }
 
     .hero p {
       color: var(--muted);
       font-size: 1.08rem;
-      max-width: 650px;
+      max-width: 660px;
       margin-bottom: 30px;
     }
 
-    .cta-group {
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
     }
 
     .btn {
@@ -122,8 +140,8 @@
       padding: 12px 22px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+      font-size: 0.93rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-primary {
@@ -142,124 +160,217 @@
     }
 
     .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
+      border-color: var(--accent-light);
     }
 
     /* Sections */
     section {
-      padding: 44px 0;
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .section-title {
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-light);
       margin-bottom: 8px;
     }
 
-    .section-sub {
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .section-lead {
       color: var(--muted);
-      margin-bottom: 28px;
+      max-width: 720px;
       font-size: 0.98rem;
+      margin-bottom: 28px;
     }
 
-    /* Cards */
-    .grid {
+    /* 4-Column KPI Grid */
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 28px 0 40px;
     }
 
-    .card {
+    .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Case Study Page Blocks */
+    .walkthrough {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease;
+      gap: 32px;
     }
 
-    .card:hover {
-      border-color: var(--accent);
+    .shot-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
     }
 
-    .card-badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent-light);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
+    .shot-frame {
+      background: #0b1120;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .card h3 {
-      font-size: 1.2rem;
+    .shot-frame img {
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .shot-body {
+      padding: 22px 24px;
+    }
+
+    .shot-body h3 {
+      font-size: 1.12rem;
       margin-bottom: 10px;
       letter-spacing: -0.01em;
     }
 
-    .card p {
+    .shot-body ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
       color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 18px;
+      font-size: 0.93rem;
     }
 
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+    .shot-body li {
+      position: relative;
+      padding-left: 18px;
     }
 
-    .stat-pill {
-      font-size: 0.8rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 6px;
-      color: var(--text);
-    }
-
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+    .shot-body li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
       color: var(--accent-light);
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      font-weight: 700;
     }
 
-    .card-links a:hover {
-      text-decoration: underline;
-    }
-
-    /* Stack */
-    .stack-list {
+    .case-footer {
+      margin-top: 28px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
 
-    .stack-item {
+    /* Skills 3-Column Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .skill-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .skill-card h3 {
+      font-size: 0.98rem;
+      color: var(--accent-light);
+      margin-bottom: 10px;
+    }
+
+    .skill-card p {
       font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .edu-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+      color: var(--accent-light);
+    }
+
+    .edu-item {
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-item strong {
+      display: block;
       color: var(--text);
     }
 
-    /* Contact / Footer */
+    .edu-item span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Contact Box */
+    .contact-section {
+      border-bottom: none;
+    }
+
     .contact-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 12px;
-      padding: 28px;
+      padding: 32px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -267,33 +378,47 @@
       gap: 20px;
     }
 
-    .contact-box h2 {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
-
     .contact-box p {
       color: var(--muted);
-      font-size: 0.95rem;
       max-width: 520px;
+      font-size: 0.96rem;
     }
 
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
-      margin-top: 40px;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       text-align: center;
     }
 
-    @media (max-width: 600px) {
-      .hero {
-        padding: 48px 0 36px;
+    /* Responsive */
+    @media (max-width: 820px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
+      .skills-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
       .nav-links {
         gap: 14px;
-        font-size: 0.86rem;
+        font-size: 0.84rem;
+      }
+      .hero {
+        padding: 52px 0 42px;
+      }
+      section {
+        padding: 48px 0;
+      }
+      .shot-frame {
+        padding: 10px;
+      }
+      .contact-box {
+        padding: 24px;
       }
     }
   </style>
@@ -301,109 +426,276 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">Sheriff <span>Balogun</span></div>
+      <a href="#" class="brand">Sheriff <span>Balogun</span></a>
       <nav class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#stack">Stack</a>
+        <a href="#ecommerce">E-Commerce</a>
+        <a href="#maji-ndogo">Maji Ndogo</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main>
+    <!-- Hero -->
     <section class="hero">
-      <div class="eyebrow">E-Commerce Analytics &amp; BI Consulting</div>
-      <h1>Power BI &amp; DAX Dashboards for E-Commerce Agencies</h1>
-      <p>
-        I help paid-media agencies and DTC brands reconcile Meta Ads, Google Ads,
-        and net Shopify revenue into a single daily executive view—eliminating manual
-        CSV exports and catching client churn early.
-      </p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="https://drive.google.com/file/d/1PGqsaFDPEsm9rWqXth7HZVf4-CmGzoHp/view?usp=drivesdk" target="_blank" rel="noopener">
-          Watch 75s Demo Video
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/LoneMaster01/ecommerce-agency-command-center" target="_blank" rel="noopener">
-          View GitHub Repo
-        </a>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2 class="section-title">Featured Work</h2>
-      <p class="section-sub">Executive-ready dashboards built with star-schema data modeling and clean DAX.</p>
-
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-badge">Flagship Case Study &bull; Power BI</div>
-            <h3>E-Commerce Agency KPI &amp; Client Retention Command Center</h3>
-            <p>
-              Two-page executive report reconciling multi-channel ad spend against actual
-              net Shopify revenue, gross profit after ad spend, and automated Week-over-Week
-              churn risk flags across client accounts.
-            </p>
-            <div class="stats">
-              <span class="stat-pill">$802K+ Ad Spend</span>
-              <span class="stat-pill">$3.74M Net Revenue</span>
-              <span class="stat-pill">4.67x MER</span>
-            </div>
-          </div>
-          <div class="card-links">
-            <a href="https://drive.google.com/file/d/1PGqsaFDPEsm9rWqXth7HZVf4-CmGzoHp/view?usp=drivesdk" target="_blank" rel="noopener">75s Walkthrough &rarr;</a>
-            <a href="https://github.com/LoneMaster01/ecommerce-agency-command-center" target="_blank" rel="noopener">GitHub &amp; Docs &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-badge">SQL &amp; Power BI &bull; Data Modeling</div>
-            <h3>Maji Ndogo Water Access Analytics</h3>
-            <p>
-              Multi-page infrastructure, queue-burden, and contamination analysis covering
-              ~28M citizens—built with relational SQL querying, Power Query transformations,
-              and star-schema Power BI reporting.
-            </p>
-            <div class="stats">
-              <span class="stat-pill">SQL Analysis</span>
-              <span class="stat-pill">Star Schema</span>
-              <span class="stat-pill">Executive Visuals</span>
-            </div>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/LoneMaster01/maji-ndogo-water-analysis" target="_blank" rel="noopener">View Repository &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="stack">
-      <h2 class="section-title">Core Technical Stack</h2>
-      <p class="section-sub">Focused on reliable reporting pipelines that don&rsquo;t break when your ad spend scales.</p>
-      <div class="stack-list">
-        <span class="stack-item">Microsoft Power BI</span>
-        <span class="stack-item">DAX (Data Analysis Expressions)</span>
-        <span class="stack-item">Power Query</span>
-        <span class="stack-item">SQL</span>
-        <span class="stack-item">Star-Schema Data Modeling</span>
-        <span class="stack-item">Google Sheets</span>
-        <span class="stack-item">Meta / Google Ads &amp; Shopify KPIs</span>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="contact-box">
-        <div>
-          <h2>Need cleaner e-commerce reporting?</h2>
-          <p>
-            Reach out for a quick walkthrough of how a custom KPI or P&amp;L command center
-            can plug into your Shopify and ad accounts.
-          </p>
+      <div class="container">
+        <div class="eyebrow">E-Commerce Analytics &amp; BI Consulting</div>
+        <h1>Power BI &amp; DAX Dashboards for E-Commerce Agencies</h1>
+        <p>
+          I help paid-media agencies and DTC brands reconcile Meta Ads, Google Ads,
+          and net Shopify revenue into a single daily executive view—eliminating manual
+          CSV exports and catching client churn early.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://drive.google.com/file/d/1PGqsaFDPEsm9rWqXth7HZVf4-CmGzoHp/view?usp=drivesdk" target="_blank" rel="noopener">
+            Watch 75s Demo Video
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/LoneMaster01/ecommerce-agency-command-center" target="_blank" rel="noopener">
+            GitHub Repository
+          </a>
+          <a class="btn btn-secondary" href="#maji-ndogo">
+            View SQL Case Study
+          </a>
         </div>
-        <div class="cta-group">
-          <!dimejisheriff@gmail.com>
-          <a class="btn btn-primary" href="mailto:dimejisheriff@gmail.com">Email Me</a>
-          <a class="btn btn-secondary" href="https://github.com/LoneMaster01" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Case Study 1: E-Commerce Agency Command Center -->
+    <section id="ecommerce">
+      <div class="container">
+        <div class="section-kicker">Flagship Case Study &bull; Power BI &amp; DAX</div>
+        <h2>E-Commerce Agency KPI &amp; Client Retention Command Center</h2>
+        <p class="section-lead">
+          Two-page executive report designed for paid-media agencies managing multiple DTC
+          accounts. Built on a star-schema data model with dynamic DAX measures reconciling
+          platform-reported ad spend against real net Shopify revenue and gross profit after ad spend
+          (synthetic Q4 portfolio dataset).
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value">$802K+</div>
+            <div class="kpi-label">Multi-Channel Ad Spend</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">$3.74M</div>
+            <div class="kpi-label">Net Shopify Revenue</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">4.67x</div>
+            <div class="kpi-label">Marketing Efficiency Ratio</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">3.83x</div>
+            <div class="kpi-label">Blended ROAS</div>
+          </div>
+        </div>
+
+        <div class="walkthrough">
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="images/page1-executive-health.png" alt="Page 1: Executive Health and Client Retention Watchlist" />
+            </div>
+            <div class="shot-body">
+              <h3>Page 1: Executive Health &amp; Client Retention Watchlist</h3>
+              <ul>
+                <li>Side-by-side tracking of ad spend, net Shopify revenue, blended ROAS, MER, and gross profit after ad spend.</li>
+                <li>Weekly performance trends comparing Google Ads and Meta Ads spend against blended ROAS efficiency.</li>
+                <li>Automated Week-over-Week churn risk flags highlighting accounts falling below target ROAS so managers intervene early.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="images/page2-channel-profit.png" alt="Page 2: Channel and Profit Diagnostics" />
+            </div>
+            <div class="shot-body">
+              <h3>Page 2: Channel Efficiency &amp; Profit Diagnostics</h3>
+              <ul>
+                <li>Granular breakdown comparing platform-attributed conversions against verified Shopify order revenue.</li>
+                <li>Eliminates misleading grain mixing between daily campaign spend tables and order-level revenue data.</li>
+                <li>Gives agency founders an instant view of which verticals and campaigns drive true contribution margin.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="case-footer">
+          <span style="color: var(--muted); font-size: 0.9rem;">Stack: Power BI Desktop &bull; DAX &bull; Power Query &bull; Star-Schema Modeling</span>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://drive.google.com/file/d/1PGqsaFDPEsm9rWqXth7HZVf4-CmGzoHp/view?usp=drivesdk" target="_blank" rel="noopener">Watch 75s Walkthrough</a>
+            <a class="btn btn-secondary" href="https://github.com/LoneMaster01/ecommerce-agency-command-center" target="_blank" rel="noopener">Explore Code &amp; Docs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study 2: Maji Ndogo -->
+    <section id="maji-ndogo">
+      <div class="container">
+        <div class="section-kicker">Case Study 02 &bull; SQL &amp; Power BI</div>
+        <h2>Maji Ndogo: National Water Infrastructure &amp; Safety Analysis</h2>
+        <p class="section-lead">
+          End-to-end SQL exploration, star-schema data modeling, and a 4-page executive Power BI
+          report analyzing 60,000+ field survey records across water source types, queue wait times,
+          well contamination, and safety incidents.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value">60,000+</div>
+            <div class="kpi-label">Water Source Records Audited</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">44%</div>
+            <div class="kpi-label">Reliance on Basic Wells</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">246 Mins</div>
+            <div class="kpi-label">Peak Saturday Queue Time</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">72% / 64%</div>
+            <div class="kpi-label">Well Failure / Women Safety Risk</div>
+          </div>
+        </div>
+
+        <div class="walkthrough">
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="images/maji-page1-overview.png" alt="Maji Ndogo Page 1: Water Sources Overview" />
+            </div>
+            <div class="shot-body">
+              <h3>Page 1: Water Sources Overview</h3>
+              <ul>
+                <li>44% of surveyed water sources are basic wells with high contamination risk.</li>
+                <li>Shared taps and broken home taps carry the heaviest daily population burden.</li>
+                <li>Provincial breakdown identifies high-need communities to prioritize repair budgets.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="images/maji-page2-queues.png" alt="Maji Ndogo Page 2: Queue Times and Water Access Analysis" />
+            </div>
+            <div class="shot-body">
+              <h3>Page 2: Queue Times &amp; Water Access Analysis</h3>
+              <ul>
+                <li>Average queue wait times surge to 246 minutes during peak Saturday hours.</li>
+                <li>Morning and late-afternoon rush windows drive severe bottlenecks at communal taps.</li>
+                <li>Highlights priority provinces and peak days responsible for the longest wait burdens.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="images/maji-page3-quality.png" alt="Maji Ndogo Page 3: Well Contamination and Water Quality Diagnostics" />
+            </div>
+            <div class="shot-body">
+              <h3>Page 3: Well Contamination &amp; Water Quality Diagnostics</h3>
+              <ul>
+                <li>72% of surveyed wells fail quality standards due to biological or chemical contamination.</li>
+                <li>Separates biological pathogen risk from chemical runoff across key provinces.</li>
+                <li>Supports targeted filtration and treatment allocation over blanket infrastructure spending.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="images/maji-page4-safety.png" alt="Maji Ndogo Page 4: Water-Point Safety and Incident Analysis" />
+            </div>
+            <div class="shot-body">
+              <h3>Page 4: Water-Point Safety &amp; Incident Analysis</h3>
+              <ul>
+                <li>Women and girls account for 64% of reported crime victims near water points.</li>
+                <li>Incidents peak during dark early-morning and late-evening collection windows.</li>
+                <li>Links prolonged queue wait times directly to heightened personal safety risks.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="case-footer">
+          <span style="color: var(--muted); font-size: 0.9rem;">Stack: SQL &bull; Power BI &bull; DAX &bull; Power Query &bull; GeoJSON Mapping</span>
+          <a class="btn btn-secondary" href="https://github.com/LoneMaster01/maji-ndogo-water-analysis" target="_blank" rel="noopener">
+            View SQL &amp; .pbix on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Technical Skills -->
+    <section id="about">
+      <div class="container">
+        <div class="section-kicker">Background &amp; Capabilities</div>
+        <h2>About Me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I am Sheriff Oladimeji Balogun, a Data Analyst and Business Intelligence Developer
+              with a B.Eng. in Civil Engineering from the Federal University of Agriculture,
+              Abeokuta (FUNAAB). Five years of engineering training taught me to approach messy
+              operational systems methodically—breaking complex questions into measurable metrics
+              and designing models built to hold up under scrutiny.
+            </p>
+            <p>
+              Today I focus on helping paid-media agencies and DTC brands replace fragile spreadsheet
+              workflows with clean, documented Power BI dashboards that reconcile ad spend, net revenue,
+              and retention risk in one reliable view.
+            </p>
+          </div>
+          <div class="edu-card">
+            <h3>Education &amp; Training</h3>
+            <div class="edu-item">
+              <strong>ALX Africa — Data Science Program</strong>
+              <span>Completed Excel, SQL &amp; Power BI modules; advancing through Python &amp; Machine Learning</span>
+            </div>
+            <div class="edu-item">
+              <strong>B.Eng. in Civil Engineering — FUNAAB</strong>
+              <span>Federal University of Agriculture, Abeokuta (Graduated September 2024)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>BI &amp; Visualization</h3>
+            <p>Power BI Desktop, DAX, Star-Schema Data Modeling, Power Query (M), Custom JSON Themes, GeoJSON Mapping</p>
+          </div>
+          <div class="skill-card">
+            <h3>Querying &amp; Spreadsheets</h3>
+            <p>SQL (Joins, CTEs, Window Functions, Aggregations), Google Sheets, Excel, Pivot Tables, Automated KPI Trackers</p>
+          </div>
+          <div class="skill-card">
+            <h3>Programming &amp; Delivery</h3>
+            <p>Python (Pandas, NumPy, Matplotlib/Seaborn), Git &amp; GitHub, Executive Documentation, Walkthrough Demos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Need cleaner e-commerce reporting?</h2>
+            <p>
+              Send a message with the tools you&rsquo;re currently using (Shopify, Meta/Google Ads,
+              etc.) and I&rsquo;ll share how a custom KPI or P&amp;L command center can plug into your data.
+            </p>
+          </div>
+          <div class="btn-row">
+  <a class="btn btn-primary" href="mailto:dimejisheriff@gmail.com">Email Me</a>
+  <a class="btn btn-secondary" href="https://github.com/LoneMaster01" target="_blank" rel="noopener">GitHub</a>
+</div>
+GitHub</a>
+          </div>
         </div>
       </div>
     </section>
@@ -411,7 +703,7 @@
 
   <footer>
     <div class="container">
-      &copy; 2026 Sheriff Balogun &bull; Built on GitHub Pages
+      &copy; 2026 Sheriff Oladimeji Balogun &bull; Abeokuta, Ogun State, Nigeria &bull; Built on GitHub Pages
     </div>
   </footer>
 </body>
