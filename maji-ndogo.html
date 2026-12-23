@@ -5,6 +5,365 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maji Ndogo Case Study | Sheriff Balogun</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Scoped enhancements matching existing dark-mode system */
+    :root {
+      --mn-canvas: #0D1B2A;
+      --mn-card: #1B263B;
+      --mn-card-alt: #132033;
+      --mn-border: rgba(148, 163, 184, 0.16);
+      --mn-teal: #2DD4BF;
+      --mn-teal-soft: rgba(45, 212, 191, 0.12);
+      --mn-coral: #FB7185;
+      --mn-coral-soft: rgba(251, 113, 133, 0.12);
+      --mn-text: #F1F5F9;
+      --mn-muted: #94A3B8;
+    }
+
+    /* Tight dark screenshot frames */
+    .mn-shot-card {
+      background: var(--mn-card);
+      border: 1px solid var(--mn-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .mn-shot-card:hover {
+      border-color: rgba(45, 212, 191, 0.45);
+      transform: translateY(-2px);
+    }
+    .mn-shot-frame {
+      background: #091320;
+      padding: 6px;
+      border-bottom: 1px solid var(--mn-border);
+      cursor: zoom-in;
+      position: relative;
+    }
+    .mn-shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .mn-shot-body {
+      padding: 18px 20px 20px;
+    }
+    .mn-shot-body h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--mn-text);
+    }
+    .mn-shot-body ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--mn-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .mn-shot-body li + li {
+      margin-top: 6px;
+    }
+
+    /* Phase navigation tabs */
+    .mn-phase-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--mn-card-alt);
+      border: 1px solid var(--mn-border);
+      border-radius: 14px;
+      padding: 8px;
+      margin: 34px 0 28px;
+    }
+    .mn-tab-btn {
+      flex: 1 1 220px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--mn-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .mn-tab-btn span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--mn-muted);
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+    .mn-tab-btn:hover {
+      color: var(--mn-text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .mn-tab-btn.active {
+      background: var(--mn-card);
+      border-color: rgba(45, 212, 191, 0.5);
+      color: var(--mn-text);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .mn-tab-btn.active span {
+      color: var(--mn-teal);
+    }
+
+    .mn-phase-panel {
+      display: none;
+      animation: mnFadeIn 0.22s ease;
+    }
+    .mn-phase-panel.active {
+      display: block;
+    }
+    @keyframes mnFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section intros & grids */
+    .mn-section-head {
+      margin-bottom: 20px;
+    }
+    .mn-section-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--mn-text);
+    }
+    .mn-section-head p {
+      margin: 0;
+      color: var(--mn-muted);
+      font-size: 0.94rem;
+    }
+    .mn-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .mn-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    /* Clean comparison & summary tables */
+    .mn-table-wrap {
+      background: var(--mn-card);
+      border: 1px solid var(--mn-border);
+      border-radius: 14px;
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+    .mn-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 600px;
+    }
+    .mn-table th,
+    .mn-table td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--mn-border);
+      color: var(--mn-text);
+    }
+    .mn-table th {
+      background: rgba(9, 19, 32, 0.7);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mn-muted);
+      font-weight: 600;
+    }
+    .mn-table tr:last-child td {
+      border-bottom: none;
+    }
+    .mn-table tr.is-clickable {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .mn-table tr.is-clickable:hover {
+      background: rgba(45, 212, 191, 0.06);
+    }
+    .mn-table tr.is-clickable.active {
+      background: rgba(45, 212, 191, 0.11);
+    }
+    .mn-badge-teal {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--mn-teal-soft);
+      color: var(--mn-teal);
+    }
+    .mn-badge-coral {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--mn-coral-soft);
+      color: var(--mn-coral);
+    }
+
+    /* Sub-tabs (Province & Checkpoint switchers) */
+    .mn-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 16px;
+    }
+    .mn-pill {
+      background: var(--mn-card-alt);
+      border: 1px solid var(--mn-border);
+      color: var(--mn-muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mn-pill:hover {
+      color: var(--mn-text);
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+    .mn-pill.active {
+      background: var(--mn-teal-soft);
+      border-color: var(--mn-teal);
+      color: var(--mn-teal);
+    }
+    .mn-subpanel {
+      display: none;
+      animation: mnFadeIn 0.2s ease;
+    }
+    .mn-subpanel.active {
+      display: block;
+    }
+
+    /* Story cards row in Phase 4 */
+    .mn-story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .mn-story-card {
+      background: var(--mn-card);
+      border: 1px solid var(--mn-border);
+      border-left: 3px solid var(--mn-teal);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .mn-story-card.coral {
+      border-left-color: var(--mn-coral);
+    }
+    .mn-story-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.94rem;
+      color: var(--mn-text);
+    }
+    .mn-story-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--mn-muted);
+    }
+
+    /* Technical & DAX callout */
+    .mn-tech-callout {
+      background: linear-gradient(145deg, #16243a 0%, #101d30 100%);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-top: 40px;
+    }
+    .mn-tech-callout h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--mn-text);
+    }
+    .mn-tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .mn-tech-item h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--mn-teal);
+    }
+    .mn-tech-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--mn-muted);
+    }
+
+    /* Footer disclaimer */
+    .mn-disclaimer {
+      margin-top: 28px;
+      padding: 14px 18px;
+      background: rgba(19, 32, 51, 0.7);
+      border: 1px dashed var(--mn-border);
+      border-radius: 10px;
+      font-size: 0.83rem;
+      color: var(--mn-muted);
+      line-height: 1.5;
+    }
+
+    /* Lightbox modal */
+    .mn-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 18, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      cursor: zoom-out;
+    }
+    .mn-lightbox.open {
+      display: flex;
+    }
+    .mn-lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 1px solid var(--mn-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .mn-lightbox-caption {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--mn-text);
+      font-size: 0.86rem;
+      background: rgba(13, 27, 42, 0.9);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--mn-border);
+    }
+
+    @media (max-width: 900px) {
+      .mn-grid-2,
+      .mn-grid-3,
+      .mn-story-grid,
+      .mn-tech-grid {
+        grid-template-columns: 1fr;
+      }
+      .mn-tab-btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -26,95 +385,487 @@
     <section class="page-header">
       <div class="container">
         <a href="index.html" class="back-link">&larr; Back to Home</a>
-        <div class="section-kicker">Case Study 02 &bull; SQL &amp; Power BI</div>
-        <h1><span class="gradient-text">Maji Ndogo: Water Infrastructure &amp; Safety Analysis</span></h1>
+        <div class="section-kicker">Case Study 02 &bull; SQL, Multi-Star Power BI &amp; Public Execution</div>
+        <h1><span class="gradient-text">Maji Ndogo: Water Infrastructure, Budgeting &amp; 4-Year Execution</span></h1>
         <p class="section-lead" style="margin-bottom: 24px;">
-          End-to-end SQL exploration, star-schema data modeling, and a 4-page executive Power BI report
-          evaluating 60,000+ field survey records across water sources, queue wait times, well contamination, and safety.
+          End-to-end SQL validation, multi-star Power BI modeling, $146.7M capital budgeting, and 4-year public execution &amp; vendor cost forensics across ~28 million citizens.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://github.com/LoneMaster01/maji-ndogo-water-analysis" target="_blank" rel="noopener">View .pbix &amp; SQL on GitHub</a>
+          <a class="btn btn-primary" href="https://github.com/LoneMaster01/maji-ndogo-water-analysis" target="_blank" rel="noopener">View Case Study &amp; DAX on GitHub</a>
         </div>
       </div>
     </section>
 
     <section>
       <div class="container">
+        <!-- Top 4 KPI Cards -->
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-value">60,000+</div>
-            <div class="kpi-label">Water Source Records Audited</div>
+            <div class="kpi-value">33.6% &rarr; 100%</div>
+            <div class="kpi-label">National Basic Water Access (UN-Aligned)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">44%</div>
-            <div class="kpi-label">Reliance on Basic Wells</div>
+            <div class="kpi-value">25,398</div>
+            <div class="kpi-label">Upgrades Completed (18.36M Citizens Helped)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">246 Mins</div>
-            <div class="kpi-label">Peak Saturday Queue Time</div>
+            <div class="kpi-value">$154.49M</div>
+            <div class="kpi-label">Final Actual Spend (vs. $146.74M Budget)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">72% / 64%</div>
-            <div class="kpi-label">Well Failure / Safety Risk</div>
+            <div class="kpi-value">+10.69% &rarr; +5.29%</div>
+            <div class="kpi-label">Cost Overrun Rate Cut in Half</div>
           </div>
         </div>
 
-        <div class="walkthrough">
-          <article class="shot-card">
-            <div class="shot-frame">
-              <img src="images/maji-page1-overview.png" alt="Maji Ndogo Page 1: Water Sources Overview" />
-            </div>
-            <div class="shot-body">
-              <h3>Page 1: Water Sources Overview</h3>
-              <ul>
-                <li>44% of surveyed water sources are basic wells with high contamination risk.</li>
-                <li>Shared taps and broken home taps carry the heaviest daily population burden.</li>
-                <li>Provincial breakdown identifies high-need communities to prioritize repair budgets.</li>
-              </ul>
-            </div>
-          </article>
+        <!-- Phase Tab Switcher -->
+        <nav class="mn-phase-nav" aria-label="Project Phases">
+          <button class="mn-tab-btn active" data-phase="phase-1-2">
+            Phases 1–2: Survey Diagnostics
+            <span>4 Report Pages &bull; Field Audit &amp; Safety</span>
+          </button>
+          <button class="mn-tab-btn" data-phase="phase-3">
+            Phase 3: Budget &amp; Provinces
+            <span>$146.74M Plan &bull; 5 Drill-Throughs</span>
+          </button>
+          <button class="mn-tab-btn" data-phase="phase-4">
+            Phase 4: 4-Year Execution
+            <span>Day 1 &rarr; Year 1 &rarr; Year 4 Forensics</span>
+          </button>
+        </nav>
 
-          <article class="shot-card">
-            <div class="shot-frame">
-              <img src="images/maji-page2-queues.png" alt="Maji Ndogo Page 2: Queue Times and Water Access Analysis" />
-            </div>
-            <div class="shot-body">
-              <h3>Page 2: Queue Times &amp; Water Access Analysis</h3>
-              <ul>
-                <li>Average queue wait times surge to 246 minutes during peak Saturday hours.</li>
-                <li>Morning and late-afternoon rush windows drive severe bottlenecks at communal taps.</li>
-                <li>Highlights priority provinces and peak days responsible for the longest wait burdens.</li>
-              </ul>
-            </div>
-          </article>
+        <!-- PANEL 1: PHASES 1-2 -->
+        <div class="mn-phase-panel active" id="phase-1-2">
+          <div class="mn-section-head">
+            <h2>Phases 1–2: Survey Diagnostics &amp; Safety</h2>
+            <p>Initial field audit of 60,000+ water source records identifying access bottlenecks, contamination, and safety risk. Click any dashboard to expand.</p>
+          </div>
+          <div class="mn-grid-2">
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Page 1: Water Sources Overview">
+                <img src="images/maji-page1-overview.png" alt="Maji Ndogo Page 1: Water Sources Overview" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Page 1: Water Sources Overview</h3>
+                <ul>
+                  <li>44% of surveyed water sources are basic wells with high contamination risk.</li>
+                  <li>Shared taps and broken home taps carry the heaviest daily population burden.</li>
+                  <li>Provincial breakdown identifies high-need communities to prioritize repair budgets.</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="shot-card">
-            <div class="shot-frame">
-              <img src="images/maji-page3-quality.png" alt="Maji Ndogo Page 3: Well Contamination and Water Quality Diagnostics" />
-            </div>
-            <div class="shot-body">
-              <h3>Page 3: Well Contamination &amp; Water Quality Diagnostics</h3>
-              <ul>
-                <li>72% of surveyed wells fail quality standards due to biological or chemical contamination.</li>
-                <li>Separates biological pathogen risk from chemical runoff across key provinces.</li>
-                <li>Supports targeted filtration and treatment allocation over blanket infrastructure spending.</li>
-              </ul>
-            </div>
-          </article>
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Page 2: Queue Times &amp; Water Access Analysis">
+                <img src="images/maji-page2-queues.png" alt="Maji Ndogo Page 2: Queue Times and Water Access Analysis" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Page 2: Queue Times &amp; Water Access Analysis</h3>
+                <ul>
+                  <li>Average queue wait times surge to 246 minutes during peak Saturday hours.</li>
+                  <li>Morning and late-afternoon rush windows drive severe bottlenecks at communal taps.</li>
+                  <li>Highlights priority provinces and peak days responsible for the longest wait burdens.</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="shot-card">
-            <div class="shot-frame">
-              <img src="images/maji-page4-safety.png" alt="Maji Ndogo Page 4: Water-Point Safety and Incident Analysis" />
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Page 3: Well Contamination &amp; Water Quality Diagnostics">
+                <img src="images/maji-page3-quality.png" alt="Maji Ndogo Page 3: Well Contamination and Water Quality Diagnostics" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Page 3: Well Contamination &amp; Water Quality Diagnostics</h3>
+                <ul>
+                  <li>72% of surveyed wells fail quality standards due to biological or chemical contamination.</li>
+                  <li>Separates biological pathogen risk from chemical runoff across key provinces.</li>
+                  <li>Supports targeted filtration and treatment allocation over blanket infrastructure spending.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Page 4: Water-Point Safety &amp; Incident Analysis">
+                <img src="images/maji-page4-safety.png" alt="Maji Ndogo Page 4: Water-Point Safety and Incident Analysis" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Page 4: Water-Point Safety &amp; Incident Analysis</h3>
+                <ul>
+                  <li>Women and girls account for 64% of reported crime victims near water points.</li>
+                  <li>Incidents peak during dark early-morning and late-evening collection windows.</li>
+                  <li>Links prolonged queue wait times directly to heightened personal safety risks.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- PANEL 2: PHASE 3 -->
+        <div class="mn-phase-panel" id="phase-3">
+          <div class="mn-section-head">
+            <h2>Phase 3: Capital Budget Planning &amp; Provincial Drill-Throughs</h2>
+            <p>Translating field diagnostics into a $146.74M national upgrade plan with province-level budget allocation and improvement targets.</p>
+          </div>
+
+          <div class="mn-grid-2">
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Phase 3: National Budget Overview">
+                <img src="images/05_national_overview.png" alt="National Budget Overview" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>National Overview — Provincial Budget Allocation</h3>
+                <ul>
+                  <li>Maps total capital requirement across all 5 provinces before execution begins.</li>
+                  <li>Directs the largest share of funds to Sokoto and Kilimani based on infrastructure deficit.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Phase 3: Planned National Improvements">
+                <img src="images/05b_national_improvements.png" alt="National Planned Improvements" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>National Improvements — Upgrade Mix</h3>
+                <ul>
+                  <li>Breaks down planned work across tap installations, well filtration, and infrastructure repairs.</li>
+                  <li>Connects engineering scope directly to target population served under UN-aligned access rules.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <h3 style="margin: 30px 0 6px; color: var(--mn-text); font-size: 1.1rem;">5-Province Budget Summary &amp; Drill-Through Explorer</h3>
+          <p style="margin: 0 0 12px; color: var(--mn-muted); font-size: 0.88rem;">Select a province row or pill below to preview its dedicated Power BI drill-through view.</p>
+
+          <div class="mn-table-wrap">
+            <table class="mn-table">
+              <thead>
+                <tr>
+                  <th>Province</th>
+                  <th>Planned Budget</th>
+                  <th>Share of Total</th>
+                  <th>Priority Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-clickable active" data-prov="sokoto">
+                  <td><strong>Sokoto</strong></td>
+                  <td>$40.2M</td>
+                  <td>27.4%</td>
+                  <td><span class="mn-badge-coral">Highest Spend &bull; Logistics Risk</span></td>
+                </tr>
+                <tr class="is-clickable" data-prov="kilimani">
+                  <td><strong>Kilimani</strong></td>
+                  <td>$39.2M</td>
+                  <td>26.7%</td>
+                  <td><span class="mn-badge-teal">High-Volume Upgrades</span></td>
+                </tr>
+                <tr class="is-clickable" data-prov="akatsi">
+                  <td><strong>Akatsi</strong></td>
+                  <td>$31.4M</td>
+                  <td>21.4%</td>
+                  <td><span class="mn-badge-teal">Shared Tap &amp; Rural Access</span></td>
+                </tr>
+                <tr class="is-clickable" data-prov="hawassa">
+                  <td><strong>Hawassa</strong></td>
+                  <td>$22.6M</td>
+                  <td>15.4%</td>
+                  <td><span class="mn-badge-teal">Targeted Remediation</span></td>
+                </tr>
+                <tr class="is-clickable" data-prov="amanzi">
+                  <td><strong>Amanzi</strong></td>
+                  <td>$13.4M</td>
+                  <td>9.1%</td>
+                  <td><span class="mn-badge-teal">Urban Repair Focus</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mn-subtabs" role="tablist" aria-label="Province Drill-Throughs">
+            <button class="mn-pill active" data-prov="sokoto">Sokoto ($40.2M)</button>
+            <button class="mn-pill" data-prov="kilimani">Kilimani ($39.2M)</button>
+            <button class="mn-pill" data-prov="akatsi">Akatsi ($31.4M)</button>
+            <button class="mn-pill" data-prov="hawassa">Hawassa ($22.6M)</button>
+            <button class="mn-pill" data-prov="amanzi">Amanzi ($13.4M)</button>
+          </div>
+
+          <div class="mn-subpanel active" id="prov-sokoto">
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Provincial Drill-Through: Sokoto">
+                <img src="images/06a_provincial_sokoto.png" alt="Sokoto Provincial Drill-Through" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Sokoto Provincial Plan ($40.2M)</h3>
+                <p style="margin:0; color: var(--mn-muted); font-size:0.9rem;">Largest provincial capital allocation driven by dispersed rural sources, challenging terrain, and long vendor travel corridors.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mn-subpanel" id="prov-kilimani">
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Provincial Drill-Through: Kilimani">
+                <img src="images/06b_provincial_kilimani.png" alt="Kilimani Provincial Drill-Through" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Kilimani Provincial Plan ($39.2M)</h3>
+                <p style="margin:0; color: var(--mn-muted); font-size:0.9rem;">Second-largest allocation supporting dense upgrade volume across shared communal infrastructure and contaminated wells.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mn-subpanel" id="prov-akatsi">
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Provincial Drill-Through: Akatsi">
+                <img src="images/06c_provincial_akatsi.png" alt="Akatsi Provincial Drill-Through" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Akatsi Provincial Plan ($31.4M)</h3>
+                <p style="margin:0; color: var(--mn-muted); font-size:0.9rem;">Balanced investment targeting high-queue tap installations and rural reliability upgrades across communities.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mn-subpanel" id="prov-hawassa">
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Provincial Drill-Through: Hawassa">
+                <img src="images/06d_provincial_hawassa.png" alt="Hawassa Provincial Drill-Through" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Hawassa Provincial Plan ($22.6M)</h3>
+                <p style="margin:0; color: var(--mn-muted); font-size:0.9rem;">Targeted remediation balancing water quality improvements and equitable coverage across underserved towns.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mn-subpanel" id="prov-amanzi">
+            <article class="mn-shot-card">
+              <div class="mn-shot-frame" data-caption="Provincial Drill-Through: Amanzi">
+                <img src="images/06e_provincial_amanzi.png" alt="Amanzi Provincial Drill-Through" />
+              </div>
+              <div class="mn-shot-body">
+                <h3>Amanzi Provincial Plan ($13.4M)</h3>
+                <p style="margin:0; color: var(--mn-muted); font-size:0.9rem;">Smallest overall budget reflecting concentrated urban infrastructure and lower per-unit logistics complexity.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- PANEL 3: PHASE 4 -->
+        <div class="mn-phase-panel" id="phase-4">
+          <div class="mn-section-head">
+            <h2>Phase 4: 4-Year Public Transparency &amp; Vendor Forensics</h2>
+            <p>Tracking live execution from Day 1 launch through Year 1 cost intervention to 100% completion in Year 4.</p>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="mn-table-wrap">
+            <table class="mn-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Day 1 Launch</th>
+                  <th>Year 1 Checkpoint</th>
+                  <th>Year 4 Final</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Basic Water Access</strong></td>
+                  <td>33.59%</td>
+                  <td>47.83%</td>
+                  <td><span class="mn-badge-teal">100.00%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Project Complete</strong></td>
+                  <td>0% (29 jobs)</td>
+                  <td>22% (5,488 jobs)</td>
+                  <td>100% (25,398 jobs)</td>
+                </tr>
+                <tr>
+                  <td><strong>Actual Spend / Budget</strong></td>
+                  <td>$131.91K / $128.45K</td>
+                  <td>$33.79M / $30.52M</td>
+                  <td>$154.49M / $146.74M</td>
+                </tr>
+                <tr>
+                  <td><strong>Overrun Rate</strong></td>
+                  <td>+2.70%</td>
+                  <td><span class="mn-badge-coral">+10.69%</span></td>
+                  <td><span class="mn-badge-teal">+5.29%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Avg Job Duration</strong></td>
+                  <td>&mdash;</td>
+                  <td>5.2 days</td>
+                  <td>4.7 days</td>
+                </tr>
+                <tr>
+                  <td><strong>Rural / Urban Avg Cost</strong></td>
+                  <td>&mdash;</td>
+                  <td>$8,719 / $4,742 (1.84x)</td>
+                  <td>$7,314 / $3,966 (1.84x)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Checkpoint Sub-Tabs -->
+          <div class="mn-subtabs" role="tablist" aria-label="Execution Checkpoints">
+            <button class="mn-pill active" data-check="day1">Day 1 Checkpoint</button>
+            <button class="mn-pill" data-check="year1">Year 1 Checkpoint</button>
+            <button class="mn-pill" data-check="year4">Year 4 Final</button>
+          </div>
+
+          <!-- Day 1 -->
+          <div class="mn-subpanel active" id="check-day1">
+            <div class="mn-grid-2">
+              <article class="mn-shot-card">
+                <div class="mn-shot-frame" data-caption="Day 1: Execution Overview">
+                  <img src="images/07_day1_execution_overview.png" alt="Day 1 Execution Overview" />
+                </div>
+                <div class="mn-shot-body">
+                  <h3>Day 1 Execution Overview</h3>
+                  <ul>
+                    <li>Baseline launch check covering the first 29 completed jobs ($131.91K spent vs. $128.45K budget).</li>
+                    <li>Confirms early overrun tolerance (+2.70%) and national access baseline (33.59%).</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="mn-shot-card">
+                <div class="mn-shot-frame" data-caption="Day 1: Serowe Town Validation Check">
+                  <img src="images/07b_day1_serowe_check.png" alt="Day 1 Serowe Access Check" />
+                </div>
+                <div class="mn-shot-body">
+                  <h3>Serowe Town Validation Check (56.72%)</h3>
+                  <ul>
+                    <li>Validates town-level access accuracy after resolving cross-table filter leakage.</li>
+                    <li>Preserves true national benchmarks even when filtering to a single town.</li>
+                  </ul>
+                </div>
+              </article>
             </div>
-            <div class="shot-body">
-              <h3>Page 4: Water-Point Safety &amp; Incident Analysis</h3>
-              <ul>
-                <li>Women and girls account for 64% of reported crime victims near water points.</li>
-                <li>Incidents peak during dark early-morning and late-evening collection windows.</li>
-                <li>Links prolonged queue wait times directly to heightened personal safety risks.</li>
-              </ul>
+          </div>
+
+          <!-- Year 1 -->
+          <div class="mn-subpanel" id="check-year1">
+            <div class="mn-grid-3">
+              <article class="mn-shot-card">
+                <div class="mn-shot-frame" data-caption="Year 1: Execution Overview">
+                  <img src="images/08a_year1_execution_overview.png" alt="Year 1 Execution Overview" />
+                </div>
+                <div class="mn-shot-body">
+                  <h3>Execution Overview</h3>
+                  <ul>
+                    <li>5,488 jobs completed (22%), lifting national access to 47.83%.</li>
+                    <li>Early overrun peak at +10.69% triggered operational review.</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="mn-shot-card">
+                <div class="mn-shot-frame" data-caption="Year 1: Vendor Cost Forensics">
+                  <img src="images/08b_year1_vendor_forensics.png" alt="Year 1 Vendor Forensics" />
+                </div>
+                <div class="mn-shot-body">
+                  <h3>Vendor Forensics</h3>
+                  <ul>
+                    <li>Flags high-variance contractors separated by terrain and job volume.</li>
+                    <li>Prevents blaming regional logistics cost on contractor efficiency.</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="mn-shot-card">
+                <div class="mn-shot-frame" data-caption="Year 1: Cost Drivers">
+                  <img src="images/08c_year1_cost_drivers.png" alt="Year 1 Cost Drivers" />
+                </div>
+                <div class="mn-shot-body">
+                  <h3>Cost Drivers</h3>
+                  <ul>
+                    <li>Avg duration sits at 5.2 days; rural costs average $8,719 vs. $4,742 urban (1.84x).</li>
+                    <li>Identifies travel scheduling as the primary lever to cut waste.</li>
+                  </ul>
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
+
+          <!-- Year 4 -->
+          <div class="mn-subpanel" id="check-year4">
+            <div class="mn-grid-3">
+              <article class="mn-shot-card">
+                <div class="mn-shot-frame" data-caption="Year 4 Final: Execution Overview">
+                  <img src="images/09a_year4_execution_overview.png" alt="Year 4 Execution Overview" />
+                </div>
+                <div class="mn-shot-body">
+                  <h3>Execution Overview</h3>
+                  <ul>
+                    <li>All 25,398 upgrades complete—100% UN-aligned basic water access achieved.</li>
+                    <li>Final spend $154.49M vs. $146.74M budget (+5.29% overrun, halved from Year 1).</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="mn-shot-card">
+                <div class="mn-shot-frame" data-caption="Year 4 Final: Vendor Forensics">
+                  <img src="images/09b_year4_vendor_forensics.png" alt="Year 4 Vendor Forensics" />
+                </div>
+                <div class="mn-shot-body">
+                  <h3>Vendor Forensics</h3>
+                  <ul>
+                    <li>Context-aware review of ERI893 (604 jobs at +9.49%) vs. MBS605 (219 of 225 jobs in Sokoto at +7.30%).</li>
+                    <li>Demonstrates why geography matters before penalizing vendor variances.</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="mn-shot-card">
+                <div class="mn-shot-frame" data-caption="Year 4 Final: Cost Drivers">
+                  <img src="images/09c_year4_cost_drivers.png" alt="Year 4 Cost Drivers" />
+                </div>
+                <div class="mn-shot-body">
+                  <h3>Cost Drivers</h3>
+                  <ul>
+                    <li>Duration reduced to 4.7 days; rural/urban avg dropped to $7,314 / $3,966.</li>
+                    <li>Structural rural-to-urban ratio held constant at 1.84x.</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Key Stories Strip -->
+          <div class="mn-story-grid">
+            <div class="mn-story-card">
+              <h4>Overrun Rate Cut in Half</h4>
+              <p>Travel-optimization guidance shortened average job duration from <strong>5.2 to 4.7 days</strong> and brought the cumulative overrun rate down from <strong>+10.69% to +5.29%</strong> by completion.</p>
+            </div>
+            <div class="mn-story-card coral">
+              <h4>Structural Rural Multiplier (1.84x)</h4>
+              <p>The rural-to-urban cost ratio stayed locked at <strong>1.84x</strong>—above the budgeted <strong>1.5x</strong> assumption—while Sokoto finished at <strong>+11.70%</strong> due to terrain and logistics.</p>
+            </div>
+            <div class="mn-story-card">
+              <h4>Context-Aware Vendor Forensics</h4>
+              <p><strong>ERI893</strong> logged 604 jobs at <strong>+9.49%</strong>, while <strong>MBS605</strong> executed 219 of 225 jobs inside difficult Sokoto terrain at <strong>+7.30%</strong>—separating true overruns from geographic burden.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical & DAX Highlights (No raw code) -->
+        <section class="mn-tech-callout" aria-label="Technical and DAX Highlights">
+          <h2>Technical &amp; DAX Highlights</h2>
+          <div class="mn-tech-grid">
+            <div class="mn-tech-item">
+              <h4>Multi-Star Schema Architecture</h4>
+              <p>Separates survey diagnostics, capital planning, and live execution tables around shared geography, source, and date dimensions—preventing row-multiplication errors when reconciling budgets, actual costs, and citizens served across 25,398 upgrades.</p>
+            </div>
+            <div class="mn-tech-item">
+              <h4>Solving Town-Level Filter Leakage</h4>
+              <p>Because the execution progress table only stores water sources needing upgrades, naive town filters hide already-safe sources and distort access percentages. Dynamic filter-context detection removes partial-table leakage and applies town geography cleanly—returning accurate access rates (such as Serowe Day 1 at <strong>56.72%</strong>) while keeping national benchmarks intact.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Sharing Disclaimer -->
+        <div class="mn-disclaimer">
+          Raw ALX dataset files and <code>.pbix</code> workbooks have been removed from GitHub to respect program data-sharing guidelines; all data modeling, DAX logic, and visual outputs are documented here and in the README.
         </div>
       </div>
     </section>
@@ -125,5 +876,75 @@
       &copy; 2026 Sheriff Oladimeji Balogun &bull; Built on GitHub Pages
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="mn-lightbox" id="mnLightbox" role="dialog" aria-modal="true" aria-label="Expanded dashboard preview">
+    <img src="" alt="Expanded dashboard view" id="mnLightboxImg" />
+    <div class="mn-lightbox-caption" id="mnLightboxCaption"></div>
+  </div>
+
+  <script>
+    // Top-level phase tab switching
+    document.querySelectorAll('.mn-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.phase;
+        document.querySelectorAll('.mn-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.mn-phase-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // Province switcher (table rows + pills synced)
+    function selectProvince(prov) {
+      document.querySelectorAll('[data-prov]').forEach(el => {
+        el.classList.toggle('active', el.dataset.prov === prov);
+      });
+      document.querySelectorAll('[id^="prov-"]').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'prov-' + prov);
+      });
+    }
+    document.querySelectorAll('[data-prov]').forEach(el => {
+      el.addEventListener('click', () => selectProvince(el.dataset.prov));
+    });
+
+    // Phase 4 checkpoint switcher
+    document.querySelectorAll('[data-check]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.check;
+        document.querySelectorAll('[data-check]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('[id^="check-"]').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('check-' + target).classList.add('active');
+      });
+    });
+
+    // Click-to-zoom lightbox
+    const lightbox = document.getElementById('mnLightbox');
+    const lightboxImg = document.getElementById('mnLightboxImg');
+    const lightboxCap = document.getElementById('mnLightboxCaption');
+
+    document.querySelectorAll('.mn-shot-frame').forEach(frame => {
+      frame.addEventListener('click', () => {
+        const img = frame.querySelector('img');
+        if (!img) return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = frame.dataset.caption || img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+    });
+  </script>
 </body>
 </html>
