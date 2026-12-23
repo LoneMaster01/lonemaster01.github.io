@@ -5,6 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sheriff Balogun | Power BI &amp; DAX for E-Commerce Agencies</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+    }
+    .hero-copy {
+      flex: 1 1 auto;
+    }
+    .hero-avatar-wrap {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-avatar {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid rgba(45, 212, 191, 0.55);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      background: #1B263B;
+    }
+    @media (max-width: 768px) {
+      .hero-flex {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .hero-avatar {
+        width: 112px;
+        height: 112px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -25,19 +63,26 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">E-Commerce Analytics &amp; BI Consulting</div>
-        <h1><span class="gradient-text">Power BI &amp; DAX Dashboards</span> Built for E-Commerce Agencies</h1>
-        <p>
-          I help paid-media agencies and DTC brands reconcile Meta Ads, Google Ads,
-          and net Shopify revenue into a single daily executive view—eliminating manual
-          CSV exports and catching client churn early.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://drive.google.com/file/d/1PGqsaFDPEsm9rWqXth7HZVf4-CmGzoHp/view?usp=drivesdk" target="_blank" rel="noopener">
-            Watch 75s Demo Video
-          </a>
-          <a class="btn btn-secondary" href="ecommerce.html">Explore Flagship Case Study</a>
-          <a class="btn btn-secondary" href="https://github.com/LoneMaster01" target="_blank" rel="noopener">GitHub</a>
+        <div class="hero-flex">
+          <div class="hero-copy">
+            <div class="eyebrow">E-Commerce Analytics &amp; BI Consulting</div>
+            <h1><span class="gradient-text">Power BI &amp; DAX Dashboards</span> Built for E-Commerce Agencies</h1>
+            <p>
+              I help paid-media agencies and DTC brands reconcile Meta Ads, Google Ads,
+              and net Shopify revenue into a single daily executive view—eliminating manual
+              CSV exports and catching client churn early.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://drive.google.com/file/d/1PGqsaFDPEsm9rWqXth7HZVf4-CmGzoHp/view?usp=drivesdk" target="_blank" rel="noopener">
+                Watch 75s Demo Video
+              </a>
+              <a class="btn btn-secondary" href="ecommerce.html">Explore Flagship Case Study</a>
+              <a class="btn btn-secondary" href="https://github.com/LoneMaster01" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <div class="hero-avatar-wrap">
+            <img class="hero-avatar" src="images/profile.jpg" alt="Sheriff Balogun headshot" />
+          </div>
         </div>
       </div>
     </section>
@@ -78,15 +123,16 @@
             <div class="project-body">
               <div class="pill-row">
                 <span class="pill">SQL</span>
-                <span class="pill">Power BI</span>
-                <span class="pill">GeoJSON</span>
+                <span class="pill">Multi-Star BI</span>
+                <span class="pill">4 Phases</span>
               </div>
-              <h3>Maji Ndogo: Water Infrastructure &amp; Safety Analysis</h3>
+              <h3>Maji Ndogo: Water Infrastructure, Budgeting &amp; 4-Year Execution</h3>
               <p>
-                End-to-end SQL exploration and 4-page Power BI report evaluating 60,000+ survey
-                records covering contamination risk, 246-min queue peaks, and safety incidents.
+                End-to-end SQL validation, multi-star Power BI modeling, $146.7M capital
+                budgeting, and 4-year vendor cost forensics—taking basic water access from
+                33.6% to 100% across ~28M citizens.
               </p>
-              <a class="btn btn-secondary" href="maji-ndogo.html">View 4-Page Case Study &rarr;</a>
+              <a class="btn btn-secondary" href="maji-ndogo.html">View 4-Phase Case Study &rarr;</a>
             </div>
           </article>
         </div>
