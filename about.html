@@ -3,19 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Me | Sheriff Balogun</title>
+  <title>E-Commerce Agency Command Center | Sheriff Balogun</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: 28px;
-      align-items: start;
+    .demo-video-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      margin: 28px 0 8px;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      background: #0F172A;
     }
-    @media (max-width: 960px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
+    .demo-video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .cta-email-note {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 10px;
     }
   </style>
 </head>
@@ -28,9 +42,9 @@
       </a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="ecommerce.html">E-Commerce</a>
+        <a href="ecommerce.html" class="active">E-Commerce</a>
         <a href="maji-ndogo.html">Maji Ndogo</a>
-        <a href="about.html" class="active">About</a>
+        <a href="about.html">About</a>
       </nav>
     </div>
   </header>
@@ -39,66 +53,81 @@
     <section class="page-header">
       <div class="container">
         <a href="index.html" class="back-link">&larr; Back to Home</a>
-        <div class="section-kicker">Background &amp; Capabilities</div>
-        <h1><span class="gradient-text">Civil Engineer Turned Data &amp; BI Developer</span></h1>
+        <div class="section-kicker">Flagship Case Study &bull; Power BI &amp; DAX</div>
+        <h1><span class="gradient-text">E-Commerce Agency KPI &amp; Retention Command Center</span></h1>
+        <p class="section-lead" style="margin-bottom: 24px;">
+          Built for paid-media agencies managing multiple DTC accounts. Reconciles platform-reported
+          ad spend against real net Shopify revenue and gross profit after ad spend (synthetic Q4 dataset).
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:dimejisheriff@gmail.com">Request Free Snapshot</a>
+          <a class="btn btn-secondary" href="https://github.com/LoneMaster01/ecommerce-agency-command-center" target="_blank" rel="noopener">View Repo &amp; DAX Docs</a>
+        </div>
+
+        <div class="demo-video-wrap" id="demo-video">
+          <iframe
+            src="https://www.youtube.com/embed/Pygy4S9Medg?rel=0&cc_load_policy=0"
+            title="E-Commerce Agency Power BI Dashboard Demo"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="container">
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              I am Sheriff Oladimeji Balogun, a Data Analyst and Business Intelligence Developer
-              based in Ogun State, Nigeria. I hold a B.Eng. in Civil Engineering from the Federal
-              University of Agriculture, Abeokuta (FUNAAB), graduating in September 2024. Five years
-              of engineering training taught me to approach messy operational systems methodically&mdash;breaking
-              complex questions into measurable metrics and designing solutions built to hold up under scrutiny.
-            </p>
-            <p>
-              Transitioning into analytics through the ALX Data Science program, I translate that
-              engineering discipline into end-to-end BI workflows: analytical SQL, normalized star-schema
-              data models, DAX measures, and dark-mode executive Power BI dashboards.
-            </p>
-            <p>
-              Today I focus on helping paid-media agencies and DTC brands replace fragile spreadsheet
-              reconciliation with clean, automated dashboards that track true net revenue, ROAS/MER,
-              and retention risk in one daily view.
-            </p>
+        <p class="section-lead" style="margin-bottom: 16px; font-size: 0.9rem; opacity: 0.8;">
+          Metrics below reflect a synthetic Q4 demo dataset modeling a multi-client agency.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value">$802K+</div>
+            <div class="kpi-label">Multi-Channel Ad Spend</div>
           </div>
-
-          <div class="info-card">
-            <h3>Education &amp; Training</h3>
-            <div class="edu-item">
-              <strong>ALX Africa &mdash; Data Science Program</strong>
-              <span>Completed Excel, SQL &amp; Power BI modules; advancing through Python &amp; Machine Learning</span>
-            </div>
-            <div class="edu-item">
-              <strong>B.Eng. in Civil Engineering &mdash; FUNAAB</strong>
-              <span>Federal University of Agriculture, Abeokuta (September 2024)</span>
-            </div>
+          <div class="kpi-card">
+            <div class="kpi-value">$3.74M</div>
+            <div class="kpi-label">Net Shopify Revenue</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">4.67x</div>
+            <div class="kpi-label">Marketing Efficiency Ratio</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">3.83x</div>
+            <div class="kpi-label">Blended ROAS</div>
           </div>
         </div>
 
-        <div class="skills-grid">
-          <div class="info-card">
-            <h3>BI &amp; Visualization</h3>
-            <p style="color: var(--muted); font-size: 0.92rem;">
-              Power BI Desktop, DAX, Star-Schema Data Modeling, Power Query (M), Custom JSON Themes, GeoJSON Mapping
-            </p>
-          </div>
-          <div class="info-card">
-            <h3>Querying &amp; Spreadsheets</h3>
-            <p style="color: var(--muted); font-size: 0.92rem;">
-              SQL (Joins, CTEs, Window Functions, Aggregations), Google Sheets, Excel, Pivot Tables, Automated KPI Trackers
-            </p>
-          </div>
-          <div class="info-card">
-            <h3>Programming &amp; Delivery</h3>
-            <p style="color: var(--muted); font-size: 0.92rem;">
-              Python (Pandas, NumPy, Matplotlib/Seaborn), Git &amp; GitHub, Executive Documentation, Walkthrough Demos
-            </p>
-          </div>
+        <div class="walkthrough">
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="images/page1-executive-health.png" alt="Page 1: Executive Health and Client Retention Watchlist" />
+            </div>
+            <div class="shot-body">
+              <h3>Page 1: Executive Health &amp; Client Retention Watchlist</h3>
+              <ul>
+                <li>Side-by-side tracking of ad spend, net Shopify revenue, blended ROAS, MER, and gross profit after ad spend.</li>
+                <li>Weekly performance trends comparing Google Ads and Meta Ads spend against blended ROAS efficiency.</li>
+                <li>Automated Week-over-Week churn risk flags highlighting accounts falling below target ROAS so managers intervene early.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="images/page2-channel-profit.png" alt="Page 2: Channel and Profit Diagnostics" />
+            </div>
+            <div class="shot-body">
+              <h3>Page 2: Channel Efficiency &amp; Profit Diagnostics</h3>
+              <ul>
+                <li>Granular breakdown comparing platform-attributed conversions against verified Shopify order revenue.</li>
+                <li>Eliminates misleading grain mixing between daily campaign spend tables and order-level revenue data.</li>
+                <li>Gives agency founders an instant view of which verticals and campaigns drive real gross profit after ad spend.</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -107,13 +136,23 @@
       <div class="container">
         <div class="cta-box">
           <div>
-            <h2>Let&rsquo;s clean up your reporting</h2>
-            <p>Available for e-commerce KPI builds, Power BI audits, and agency dashboard retainers.</p>
+            <h2>Want a free 1-page KPI snapshot for your agency?</h2>
+            <p>
+              Send 14 days of anonymized Shopify, Meta, and Google Ads CSV exports, plus
+              product costs. In 2 business days, I&rsquo;ll send back a custom reconciled
+              view showing true MER, week-over-week ROAS shifts, and gross profit after
+              ad spend&mdash;no call required.
+            </p>
+            <p style="font-size: 0.9rem; opacity: 0.85; margin-top: 8px;">
+              Remove customer names, emails, and addresses, and only share client data you
+              are permitted to share. I use your files only for your snapshot and delete
+              them afterwards.
+            </p>
+            <p class="cta-email-note">
+              Or email directly: <strong>dimejisheriff@gmail.com</strong>
+            </p>
           </div>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="mailto:dimejisheriff@gmail.com">Email Me</a>
-            <a class="btn btn-secondary" href="https://github.com/LoneMaster01" target="_blank" rel="noopener">GitHub</a>
-          </div>
+          <a class="btn btn-primary" href="mailto:dimejisheriff@gmail.com">Request Free Snapshot</a>
         </div>
       </div>
     </section>
@@ -121,7 +160,7 @@
 
   <footer>
     <div class="container">
-      &copy; 2026 Sheriff Oladimeji Balogun &bull; Abeokuta, Ogun State, Nigeria
+      &copy; 2027 Sheriff Oladimeji Balogun &bull; Abeokuta, Ogun State, Nigeria
     </div>
   </footer>
 </body>
